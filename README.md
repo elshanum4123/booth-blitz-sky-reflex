@@ -7,6 +7,8 @@ leaderboard so the next player in line has a score to chase.
 
 ![No build step](https://img.shields.io/badge/build-none-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
+**Play the demo:** https://elshanum4123.github.io/booth-blitz-sky-reflex/
+
 ## How to play
 
 - **Tap / click** the glowing orbs before their lifetime ring runs out.
@@ -42,17 +44,16 @@ pure functions in `game.js`, covered by Node's built-in test runner:
 npm test           # node --test test/game.test.js
 ```
 
-## Built with JetBrains tools
+## JetBrains workflow
 
 The project is set up as a JetBrains web module (`.idea/` is included):
 open the folder in **WebStorm** (or IntelliJ IDEA Ultimate) and it is ready
 to run/debug, with JavaScript language level and module roots preconfigured.
-Development used the JetBrains IDE workflow — project structure, integrated
-terminal for the Node test runner, and the built-in browser preview for
-playtesting touch and keyboard input.
-
-> Note for the entry: keep the `.idea/` folder in the public repo as
-> evidence of the JetBrains workflow.
+The intended workflow is the IDE's project structure, integrated terminal
+for the Node test runner, and built-in browser preview for playtesting
+touch and keyboard input. The hackathon trial licence is still being
+provisioned by email; this section will be updated with the actual IDE
+session once it arrives.
 
 ## Tech notes
 
@@ -72,6 +73,7 @@ playtesting touch and keyboard input.
 | `style.css` | Sky-arena theme, responsive layout |
 | `game.js` | Game engine + pure scoring helpers (Node-exportable) |
 | `test/game.test.js` | Unit tests for the pure helpers |
+| `package.json` | `npm start` / `npm test` scripts |
 | `.idea/` | JetBrains IDE project configuration |
 | `LICENSE` | MIT |
 

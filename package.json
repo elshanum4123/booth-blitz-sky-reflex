@@ -1,0 +1,11 @@
+{
+  "description": "Original 60-second esports booth reaction and aim mini game (Cloud9 x JetBrains Category 3 entry).",
+  "license": "MIT",
+  "name": "booth-blitz-sky-reflex",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test test/game.test.js"
+  },
+  "version": "1.0.0"
+}
