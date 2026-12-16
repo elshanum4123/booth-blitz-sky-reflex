@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="Booth Blitz: Sky Reflex — a 60-second original esports booth reaction and aim mini game.">
+  <title>Booth Blitz: Sky Reflex</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand" aria-label="Booth Blitz Sky Reflex">
+        <span class="brand-mark" aria-hidden="true">◎</span>
+        <span>
+          <strong>BOOTH BLITZ</strong>
+          <small>SKY REFLEX · 60-SECOND CHALLENGE</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="muteBtn" class="icon-btn" type="button" aria-pressed="false" title="Toggle sound (M)">🔊</button>
+        <button id="pauseBtn" class="icon-btn" type="button" disabled title="Pause (P)">⏸</button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+      <div class="stat"><span>Time</span><strong id="time">60.0</strong></div>
+      <div class="stat combo"><span>Combo</span><strong id="combo">×1</strong></div>
+      <div class="stat"><span>Accuracy</span><strong id="accuracy">—</strong></div>
+      <div class="stat best"><span>Booth Best</span><strong id="best">0</strong></div>
+    </section>
+
+    <div class="time-track" aria-hidden="true"><div id="timeBar"></div></div>
+
+    <section id="arenaWrap" class="arena-wrap">
+      <canvas id="game" tabindex="0" aria-label="Game arena. Tap targets, or move the crosshair with arrow keys or WASD and press Space to shoot."></canvas>
+
+      <div id="overlay" class="overlay">
+        <div class="panel">
+          <p class="eyebrow">EVENT BOOTH MINI GAME</p>
+          <h1>How fast<br>are you?</h1>
+          <p class="lede">Pop the sky orbs before they fade. Chain hits to raise your multiplier — but red decoys break your combo.</p>
+          <div class="legend" aria-label="Target legend">
+            <span><i class="dot blue"></i> Orb <b>100</b></span>
+            <span><i class="dot cyan"></i> Swift <b>150</b></span>
+            <span><i class="dot gold"></i> Gold <b>300</b></span>
+            <span><i class="dot red"></i> Decoy <b>−150</b></span>
+          </div>
+          <button id="startBtn" class="primary" type="button">▶ Start 60 seconds</button>
+          <p class="controls">Tap / click targets · WASD or arrows + <kbd>Space</kbd> · <kbd>P</kbd> pause · <kbd>M</kbd> mute</p>
+        </div>
+      </div>
+
+      <div id="countdown" class="countdown" hidden aria-live="assertive">3</div>
+      <div id="toast" class="toast" hidden aria-live="polite"></div>
+    </section>
+
+    <section class="below">
+      <article class="card results" id="resultsCard" hidden>
+        <p class="eyebrow">RUN COMPLETE</p>
+        <h2 id="rankTitle">Warm-up</h2>
+        <p id="resultLine"></p>
+        <form id="saveForm" class="save-form">
+          <label for="playerName">Booth name</label>
+          <input id="playerName" name="playerName" maxlength="14" autocomplete="nickname" placeholder="Your name">
+          <button class="primary small" type="submit">Save score</button>
+        </form>
+        <button id="againBtn" class="ghost" type="button">↻ Play again</button>
+      </article>
+
+      <article class="card leaderboard">
+        <div class="card-head">
+          <h2>🏆 Booth leaderboard</h2>
+          <button id="clearScores" class="text-btn" type="button">Clear</button>
+        </div>
+        <ol id="scoreList"></ol>
+        <p id="emptyScores" class="empty">No scores yet — be the first name on the booth board.</p>
+      </article>
+
+      <article class="card how">
+        <h2>Booth rules</h2>
+        <ul>
+          <li>Every 5-hit streak raises your multiplier, up to ×5.</li>
+          <li>Missing an orb or hitting a decoy resets the streak.</li>
+          <li>Targets shrink and spawn faster as the clock runs down.</li>
+          <li>Scores stay on this device — perfect for an event queue.</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer>Original mini game · Built for a 60-second event-booth queue · No downloads, no sign-up</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
